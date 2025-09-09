@@ -26,8 +26,8 @@ function createBox(row, column) {
     box.id = `${row}-${column}`;
     box.classList.add("box");
 
-    box.style.left = (row * BOX_SIZE) + "px";
-    box.style.top = (column * BOX_SIZE) + "px";
+    box.style.left = (column * BOX_SIZE) + "px";
+    box.style.top = (row * BOX_SIZE) + "px";
     box.style.backgroundColor = getRandomColor();
     box.style.height = BOX_SIZE + "px"
     box.style.width = BOX_SIZE + "px";
@@ -49,9 +49,34 @@ window.addEventListener("load", async () => {
                 var boxRow = box.coordinates[0];
                 var boxColumn = box.coordinates[1];
                 // The box to the right of the box we clicked
-                boxes[boxRow][boxColumn+1].style.backgroundColor="white";
-
-            
+                if(boxes[boxRow].length > boxColumn+1){
+                    boxes[boxRow][boxColumn+1].style.backgroundColor="white";
+                }
+                // The neighbor box on the bottom
+                if(boxes.length > boxRow+1){
+                    boxes[boxRow+1][boxColumn].style.backgroundColor="white";
+                }
+                // The neighbor box on the top
+                if(boxRow-1 > 0){
+                    boxes[boxRow-1][boxColumn].style.backgroundColor="white";
+                }
+                // The neighbor box on the left
+                if(boxColumn-1 > 0){
+                    boxes[boxRow][boxColumn-1].style.backgroundColor="white";
+                }
+               //the top left corner
+               if(boxColumn-1 > 0 && boxRow-1 > 0){
+                    boxes[boxRow-1][boxColumn-1].style.backgroundColor="white";
+               }
+               if(boxColumn+1 > 0 && boxRow-1 > 0){
+                    boxes[boxRow-1][boxColumn+1].style.backgroundColor="white";
+               }
+               if(boxColumn-1 > 0 && boxRow+1 > 0){
+                    boxes[boxRow+1][boxColumn-1].style.backgroundColor="white";
+               }
+               if(boxColumn+1 > 0 && boxRow+1 > 0){
+                    boxes[boxRow+1][boxColumn+1].style.backgroundColor="white"
+               }
             })
             boxes[row].push(box)
         }
